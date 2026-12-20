@@ -8,6 +8,8 @@
 
 **목차**　[보스 동기화](#네-화면에서-보스가-같은-대상을-추적합니다) · [미션 보상](#보스-처치와-미션-보상) · [맵 편집과 렌더링](#맵-에디터와-블록-렌더링) · [빌드와 실행](#빌드와-실행)
 
+**노션 코드 리뷰**　[08 최적화와 프로파일링](https://shy-scorpio-3d0.notion.site/43cb8c3c75e28177b247dea9c3e149d7)
+
 [**4인 팀 시연 영상**](https://www.youtube.com/watch?v=_jZ2N-c03jY)
 
 [![네 플레이어의 화면으로 보는 엔더 드래곤 레이드](https://raw.githubusercontent.com/tnestyle70/Winters_Engine/main/docs/media/dungeons_dragon_4split.gif)](https://www.youtube.com/watch?v=_jZ2N-c03jY)
@@ -60,6 +62,8 @@ for (int f = 0; f < CBatchBuffer::FACE_END; ++f)
 ### 쿼드트리의 구역 분할 검증
 
 카메라 밖의 지형을 구역 단위로 건너뛰려면 블록이 실제 위치에 맞는 구역에 들어가야 합니다. [레드스톤 스테이지](Client/Code/CRedStone.cpp#L226-L228)는 같은 맵에서 쿼드트리를 선택합니다. [구역을 나누는 코드](Client/Code/CBlockMgr.cpp#L140-L178)는 블록의 [Get_Pos()](Client/Header/CBlock.h#L20-L39)가 돌려주는 좌표를 사용합니다.
+
+[시야 검사](Client/Code/CBlockMgr.cpp#L275-L289)는 구역을 감싼 상자의 꼭짓점 여덟 개가 모두 같은 평면 바깥에 있을 때만 그 구역을 제외합니다. 경계에 걸친 구역은 일부 불필요한 블록까지 그릴 수 있지만, 화면에 보이는 블록이 통째로 빠지지 않습니다.
 
 [일반 블록 생성 코드](Client/Code/CBlock.cpp#L42-L53)는 그릴 위치를 Transform에 전달하지만 Get_Pos()가 읽는 m_vPos에는 대입하지 않습니다. 이 맵의 일반 블록은 분할할 때 모두 원점으로 읽혀 같은 구역에 모입니다.
 
